@@ -65,16 +65,26 @@
       padding:15px;
       background:#e8ffe8;
       border-radius:8px;
-      text-align:center;
+      color:#004d00;
+    }
+
+    .total{
       font-size:22px;
       font-weight:bold;
-      color:#004d00;
+      text-align:center;
+      margin-bottom:15px;
+    }
+
+    .details{
+      font-size:15px;
+      line-height:28px;
     }
   </style>
 </head>
 <body>
 
   <div class="container">
+
     <h1>UNDP সেলারি হিসাব ক্যালকুলেটর</h1>
 
     <label>১. মোট হোল্ডিং (a)</label>
@@ -94,12 +104,14 @@
     <div class="result" id="result">
       এখানে ফলাফল দেখাবে
     </div>
+
   </div>
 
   <script>
 
-    // বাংলা সংখ্যা → ইংরেজি সংখ্যা রূপান্তর
+    // বাংলা সংখ্যা → ইংরেজি সংখ্যা
     function convertBanglaToEnglish(num) {
+
       const bangla = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
       const english = ['0','1','2','3','4','5','6','7','8','9'];
 
@@ -124,10 +136,27 @@
       c = parseFloat(c) || 0;
       d = parseFloat(d) || 0;
 
-      let f = (a * 21) + (b * 22) + (c * 12) + (d * 8);
+      let holding = a * 21;
+      let manual = b * 22;
+      let record = c * 12;
+      let ename = d * 8;
 
-      document.getElementById('result').innerHTML =
-        "আপনি " + f + " টাকা পাবেন";
+      let f = holding + manual + record + ename;
+
+      document.getElementById('result').innerHTML = `
+      
+        <div class="total">
+          আপনি ${f} টাকা পাবেন
+        </div>
+
+        <div class="details">
+          হোল্ডিং = ${holding} টাকা <br>
+          ম্যানুয়াল খতিয়ান = ${manual} টাকা <br>
+          রেকর্ডীয় খতিয়ান = ${record} টাকা <br>
+          ই-নামজারি খতিয়ান = ${ename} টাকা
+        </div>
+
+      `;
     }
 
   </script>
