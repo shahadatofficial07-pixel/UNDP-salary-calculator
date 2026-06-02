@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UNDP সেলারি হিসাব ক্যালকুলেটর</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f2f2f2;
+      margin:0;
+      padding:20px;
+    }
+
+    .container{
+      max-width:500px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#006400;
+      margin-bottom:25px;
+    }
+
+    label{
+      display:block;
+      margin-top:15px;
+      font-weight:bold;
+    }
+
+    input{
+      width:100%;
+      padding:12px;
+      margin-top:5px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:16px;
+      box-sizing:border-box;
+    }
+
+    button{
+      width:100%;
+      padding:14px;
+      margin-top:25px;
+      background:#006400;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:18px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#008000;
+    }
+
+    .result{
+      margin-top:25px;
+      padding:15px;
+      background:#e8ffe8;
+      border-radius:8px;
+      text-align:center;
+      font-size:22px;
+      font-weight:bold;
+      color:#004d00;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>UNDP সেলারি হিসাব ক্যালকুলেটর</h1>
+
+    <label>১. মোট হোল্ডিং (a)</label>
+    <input type="text" id="a" placeholder="সংখ্যা লিখুন">
+
+    <label>২. মোট ম্যানুয়াল খতিয়ান (b)</label>
+    <input type="text" id="b" placeholder="সংখ্যা লিখুন">
+
+    <label>৩. মোট রেকর্ডীয় খতিয়ান (c)</label>
+    <input type="text" id="c" placeholder="সংখ্যা লিখুন">
+
+    <label>৪. মোট ই-নামজারি খতিয়ান (d)</label>
+    <input type="text" id="d" placeholder="সংখ্যা লিখুন">
+
+    <button onclick="calculateSalary()">হিসাব করুন</button>
+
+    <div class="result" id="result">
+      এখানে ফলাফল দেখাবে
+    </div>
+  </div>
+
+  <script>
+
+    // বাংলা সংখ্যা → ইংরেজি সংখ্যা রূপান্তর
+    function convertBanglaToEnglish(num) {
+      const bangla = ['০','১','২','৩','৪','৫','৬','৭','৮','৯'];
+      const english = ['0','1','2','3','4','5','6','7','8','9'];
+
+      num = num.toString();
+
+      for(let i=0; i<10; i++){
+        num = num.replaceAll(bangla[i], english[i]);
+      }
+
+      return num;
+    }
+
+    function calculateSalary(){
+
+      let a = convertBanglaToEnglish(document.getElementById('a').value) || 0;
+      let b = convertBanglaToEnglish(document.getElementById('b').value) || 0;
+      let c = convertBanglaToEnglish(document.getElementById('c').value) || 0;
+      let d = convertBanglaToEnglish(document.getElementById('d').value) || 0;
+
+      a = parseFloat(a) || 0;
+      b = parseFloat(b) || 0;
+      c = parseFloat(c) || 0;
+      d = parseFloat(d) || 0;
+
+      let f = (a * 21) + (b * 22) + (c * 12) + (d * 8);
+
+      document.getElementById('result').innerHTML =
+        "আপনি " + f + " টাকা পাবেন";
+    }
+
+  </script>
+
+</body>
+</html>
